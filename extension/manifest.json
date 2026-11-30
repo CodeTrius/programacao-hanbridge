@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "HanBridge — Chinês para Inglês",
+  "version": "0.2.0",
+  "description": "Traduza texto chinês para inglês pelo botão direito. Inclui tradução da página, seleção e restauração do original.",
+  "permissions": ["activeTab", "scripting", "contextMenus"],
+  "host_permissions": ["https://translate.googleapis.com/*"],
+  "background": { "scripts": ["translator.js", "background.js"] },
+  "action": {
+    "default_title": "HanBridge · Chinês → Inglês",
+    "default_popup": "popup.html",
+    "default_icon": "icon.svg"
+  },
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "hanbridge@local.extension",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["websiteContent"] }
+    }
+  }
+}
