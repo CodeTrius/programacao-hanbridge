@@ -118,3 +118,8 @@ test('failed requests can be retried and oversized or empty requests are rejecte
 test('translation output remains plain text, including any markup', () => {
   assert.equal(parseResponse([[['<img src=x onerror=alert(1)>'], [' hello']]]), '<img src=x onerror=alert(1)> hello');
 });
+
+test('splitText rejects invalid limits and accepts one Unicode code point', () => {
+  for (const limit of [NaN, Infinity, 0, -1, 1.5]) assert.throws(() => splitText('你好', limit), RangeError);
+  assert.deepEqual(splitText('你𠀀😀', 1), ['你','𠀀','😀']);
+});

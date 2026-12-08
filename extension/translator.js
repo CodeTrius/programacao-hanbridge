@@ -9,6 +9,7 @@
     constructor(code, message) { super(message); this.name = "TranslationError"; this.code = code; }
   }
   function splitText(text, limit = 900) {
+    if (!Number.isSafeInteger(limit) || limit < 1) throw new RangeError("Invalid split limit");
     const chars = Array.from(text);
     const result = [];
     for (let start = 0; start < chars.length;) {
